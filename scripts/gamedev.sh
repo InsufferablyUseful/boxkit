@@ -4,7 +4,8 @@ set -eu
 : "${RIDER_VERSION:?Set RIDER_VERSION to a stable Rider release}"
 : "${GODOT_VERSION:?Set GODOT_VERSION to a stable Godot release}"
 
-case "$(dpkg --print-architecture)" in
+architecture=$(dpkg --print-architecture)
+case "$architecture" in
   amd64) rider_suffix=""; godot_arch=x86_64 ;;
   arm64) rider_suffix=-aarch64; godot_arch=arm64 ;;
   *) echo "gamedev supports amd64 and arm64 only" >&2; exit 1 ;;
@@ -19,13 +20,19 @@ workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT HUP INT TERM
 cd "$workdir"
 
-# Microsoft's Debian 13 feed supplies the .NET SDK for both architectures.
+# Install official Debian 13 packages.
 curl -fL --retry 3 https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb \
   -o packages-microsoft-prod.deb
 dpkg -i packages-microsoft-prod.deb
 apt-get update
 grep -v '^#' /tmp/gamedev/gamedev.packages | \
   xargs -r apt-get install -y --no-install-recommends
+
+# Install official chatgpt desktop app.
+chatgpt_package="chatgpt_${architecture}.deb"
+curl -fL --retry 3 "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/${chatgpt_package}" \
+  -o "$chatgpt_package"
+apt-get install -y --no-install-recommends "./${chatgpt_package}"
 
 sh /tmp/gamedev/distrobox-shims.sh
 
