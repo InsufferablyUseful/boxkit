@@ -2,7 +2,7 @@ FROM quay.io/toolbx-images/debian-toolbox:13
 
 LABEL com.github.containers.toolbox="true" \
       usage="This image is meant to be used with the toolbox or distrobox command" \
-      summary="Debian game development environment with JetBrains Rider and Godot .NET" \
+      summary="Debian game development environment with JetBrains Rider, Godot .NET and ChatGPT" \
       maintainer="InsufferablyUseful"
 
 # Stable releases, verified on 2026-12-07. Override together when updating.

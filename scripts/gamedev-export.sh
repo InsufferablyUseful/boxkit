@@ -11,5 +11,7 @@ export_path="${1:-${DISTROBOX_HOST_HOME:-${HOME}}/.local/bin}"
 
 distrobox-export --app /usr/share/applications/jetbrains-rider.desktop
 distrobox-export --app /usr/share/applications/godot.desktop
+distrobox-export --app /usr/share/applications/chatgpt.desktop
 distrobox-export --bin /usr/local/bin/rider --export-path "$export_path"
 distrobox-export --bin /usr/local/bin/godot --export-path "$export_path"
+distrobox-export --bin /usr/bin/chatgpt --export-path "$export_path"
