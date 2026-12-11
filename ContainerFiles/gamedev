@@ -1,0 +1,19 @@
+FROM quay.io/toolbx-images/debian-toolbox:13
+
+LABEL com.github.containers.toolbox="true" \
+      usage="This image is meant to be used with the toolbox or distrobox command" \
+      summary="Debian game development environment with JetBrains Rider and Godot .NET" \
+      maintainer="InsufferablyUseful"
+
+# Stable releases, verified on 2026-12-07. Override together when updating.
+ARG RIDER_VERSION=2026.3.0.2
+ARG GODOT_VERSION=4.7.2
+
+COPY scripts/gamedev.sh scripts/distrobox-shims.sh packages/gamedev.packages /tmp/gamedev/
+COPY scripts/gamedev-export.sh /opt/gamedev-export.sh
+
+RUN sh /tmp/gamedev/gamedev.sh && \
+    chmod +x /opt/gamedev-export.sh && \
+    rm -rf /tmp/gamedev
+
+CMD ["/bin/bash"]
