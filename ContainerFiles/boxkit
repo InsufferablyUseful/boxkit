@@ -4,7 +4,7 @@ LABEL com.github.containers.toolbox="true" \
       usage="This image is meant to be used with the toolbox or distrobox command" \
       summary="A cloud-native terminal experience" \
       maintainer="jorge.castro@gmail.com"
-
+ARG YTX_VERSION=v0.8.7
 # Copy the setup scripts and package list
 COPY ../scripts/boxkit.sh /
 COPY ../scripts/distrobox-shims.sh /
